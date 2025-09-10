@@ -1,0 +1,19 @@
+DISCRIPTION:
+A motion-activated light uses a PIR sensor to detect human movement and automatically turns on the light. It saves energy by switching off when no motion is detected.
+CODING:
+int pirPin = 2;     // PIR sensor pin
+int ledPin = 13;    // LED as light
+
+void setup() {
+  pinMode(pirPin, INPUT);
+  pinMode(ledPin, OUTPUT);
+}
+
+void loop() {
+  int motion = digitalRead(pirPin);
+  if (motion == HIGH) {
+    digitalWrite(ledPin, HIGH);  // Light ON
+  } else {
+    digitalWrite(ledPin, LOW);   // Light OFF
+  }
+}
